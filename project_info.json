@@ -1,0 +1,31 @@
+{
+  "projectName": "Multi-Database Management Tool",
+  "category": "Database",
+  "author": "Cem Tezgelen",
+  "version": "1.0.0",
+  "description": "Çoklu veritabanı yönetim ve kurulum aracı. MySQL, SQLite ve Redis desteği ile tek tıkla kurulum, bağlantı testi, veritabanı listeleme ve kullanıcı yönetimi.",
+  "features": [
+    "Tek tıkla veritabanı sunucusu kurulumu (Docker veya native)",
+    "Bağlantı testi ve veritabanı listeleme",
+    "Kullanıcı ve yetki yönetimi",
+    "Web arayüzü ile kolay yönetim",
+    "CLI desteği",
+    "Auto-test mekanizması"
+  ],
+  "requirements": {
+    "os": "Linux | Windows | macOS",
+    "language": "Python 3.10+",
+    "dependencies": [
+      "Flask",
+      "Flask-SocketIO",
+      "pymysql",
+      "redis",
+      "docker"
+    ]
+  },
+  "tags": [
+    "Database",
+    "DevOps",
+    "Automation"
+  ]
+}

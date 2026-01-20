@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Database Management Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🗄️ Multi-Database Management Tool</h1>
+            <p>MySQL, SQLite, Redis Yönetimi</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Connections -->
+            <div class="panel left-panel">
+                <h2>📡 Bağlantılar</h2>
+                <button class="btn btn-primary" onclick="showAddConnectionModal()">+ Yeni Bağlantı</button>
+                <div id="connections-list" class="connections-list"></div>
+            </div>
+
+            <!-- Right Panel - Database Info -->
+            <div class="panel right-panel">
+                <h2>📊 Veritabanı Bilgileri</h2>
+                <div id="database-info" class="database-info">
+                    <p class="placeholder">Bir bağlantı seçin</p>
+                </div>
+                
+                <!-- Query Section (hidden by default) -->
+                <div id="query-section" style="display: none; margin-top: 20px;">
+                    <h3 id="query-title">🔍 SQL Sorgusu Çalıştır</h3>
+                    <textarea id="query-input" rows="4" placeholder="SELECT * FROM users;" style="width: 100%; padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px; font-family: monospace;"></textarea>
+                    <small id="query-hint" style="color: #64748b; display: block; margin-top: 5px;"></small>
+                    <button class="btn btn-primary" onclick="executeQuery()" style="margin-top: 10px;">Sorguyu Çalıştır</button>
+                    <div id="query-results" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Docker Installation Section (only if Docker is available) -->
+        {% if docker_available %}
+        <section class="docker-section">
+            <h2>🐳 Docker Kurulumu</h2>
+            <div class="docker-controls">
+                <button class="btn btn-mysql" onclick="installDatabase('mysql')">MySQL Kur</button>
+                <button class="btn btn-redis" onclick="installDatabase('redis')">Redis Kur</button>
+            </div>
+            <div id="docker-status" class="docker-status"></div>
+        </section>
+        {% endif %}
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Multi-Database Management Tool v1.0.0</p>
+        </footer>
+    </div>
+
+    <!-- Add Connection Modal -->
+    <div id="connection-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Yeni Bağlantı</h2>
+            <form id="connection-form">
+                <div class="form-group">
+                    <label>Bağlantı Adı:</label>
+                    <input type="text" id="conn-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Veritabanı Tipi:</label>
+                    <select id="conn-type" required onchange="updateConnectionForm()">
+                        <option value="">Seçiniz</option>
+                        <option value="mysql">MySQL</option>
+                        <option value="sqlite">SQLite</option>
+                        <option value="redis">Redis</option>
+                    </select>
+                </div>
+                <div id="connection-fields"></div>
+                <button type="submit" class="btn btn-primary">Bağlantıyı Test Et ve Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
